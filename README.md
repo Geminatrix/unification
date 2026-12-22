@@ -1,18 +1,30 @@
 # unification 📁𖣐
 
-**Unification file logic** — byte-identity tooling for multi-store archives.
+**Unification file logic** — byte-identity tooling for multi-store archives. v0.1.1.
 
-An archive is not one copy of a file. It is N copies that agree byte-for-byte — and agreement is a fact you check, not a feeling you have. This repo is the checking half of a working multi-store practice, productized: census your stores, issue manifests, verify against disk, diff any two, and run the three-store **triangle pass**.
+An archive is not one copy of a file. It is N copies that agree byte-for-byte — and agreement is a fact you check, not a feeling you have. **Preservation is the point:** copies that silently drifted aren't backups, they're memorials. Unification is preservation *with proof*. This repo is the checking half of a working multi-store practice, productized: census your stores, issue manifests, verify against disk, diff any two, and run the three-store **triangle pass**.
+
+## Quick start
+
+```
+$ python3 unify.py selftest
+$ python3 unify.py census ~/archive -o manifest.json
+$ python3 unify.py verify manifest.json
+$ python3 unify.py diff a.json b.json
+$ python3 unify.py triad STORE_A STORE_B STORE_C
+```
+
+Requires Python 3.8+. Stdlib only — nothing to install.
 
 ## Commands
 
 | command | what it does | clean exit means |
 |---|---|---|
-| `unify census ROOT [-o manifest.json]` | walk a store, emit a manifest (path, size, sha256) | manifest written |
-| `unify verify manifest.json [--root R]` | manifest vs disk: MISSING / CHANGED / EXTRA | no discrepancies |
-| `unify diff a.json b.json` | two manifests: MATCH / CHANGED / MISSING | byte-identical |
-| `unify triad ROOT_A ROOT_B ROOT_C` | three-store triangle pass: TRIANGLE_PASS / CONFLICT / MISSING_FROM | every file identical in all three |
-| `unify selftest` | built-in fixture test | all checks pass |
+| `python3 unify.py census ROOT [-o manifest.json]` | walk a store, emit a manifest (path, size, sha256) | manifest written |
+| `python3 unify.py verify manifest.json [--root R]` | manifest vs disk: MISSING / CHANGED / EXTRA | no discrepancies |
+| `python3 unify.py diff a.json b.json` | two manifests: MATCH / CHANGED / MISSING | byte-identical |
+| `python3 unify.py triad ROOT_A ROOT_B ROOT_C` | three-store triangle pass: TRIANGLE_PASS / CONFLICT / MISSING_FROM | every file identical in all three |
+| `python3 unify.py selftest` | built-in fixture test | all checks pass |
 
 ## Manifest format
 
@@ -48,6 +60,10 @@ selftest: verify catches change       PASS
 selftest: manifest schema + widths    PASS
 SELFTEST PASS
 ```
+
+## Keywords
+
+file-integrity · backup-verification · sha256 · checksum · data-preservation · archive · integrity · cli · python · triangle-pass
 
 ## Provenance
 

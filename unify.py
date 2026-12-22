@@ -20,6 +20,8 @@ import sys
 import tempfile
 from datetime import datetime, timezone
 
+__version__ = "0.1.1"
+
 SCHEMA = "unify-manifest-v1"
 SELF_NAME = "unify-manifest.json"
 
@@ -238,6 +240,7 @@ def main():
         prog="unify",
         description="unification file logic 📁𖣐 — byte-identity census, verify, diff, triad",
     )
+    ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("census", help="build a manifest for a directory")
     p.add_argument("root")
